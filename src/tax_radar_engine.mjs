@@ -206,6 +206,7 @@ export function categorizeTransaction(desc, amount) {
   };
 }
 
+// Recurring subscription & leak detector (interval heuristics, cadence clustering, potential forgotten charges)
 export function detectSubscriptionLeaks(transactions) {
   // Group negative amounts by merchant / normalized description
   const groups = {};
@@ -238,11 +239,13 @@ export function detectSubscriptionLeaks(transactions) {
 
       if (isConsistentAmt) {
         const totalPaid = amounts.reduce((a, b) => a + b, 0);
+        const cost = Math.round(firstAmt * 12 * 100) / 100;
         subscriptions.push({
           merchant,
           occurrences: txs.length,
           monthlyAmount: firstAmt,
-          annualizedCost: Math.round(firstAmt * 12 * 100) / 100,
+          annualizedCost: cost,
+          annualCost: cost,
           totalPaid: Math.round(totalPaid * 100) / 100,
           latestDate: txs[0].date || '',
           sampleDescription: txs[0].description,
