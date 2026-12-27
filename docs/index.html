@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strict Zero-Egress Content Security Policy: NO data ever leaves the browser -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline';">
+  <title>CSV Tax Radar — 100% Client-Side Bank CSV Schedule C Auditor</title>
+
+  <!-- Outer-World SEO, RSS & Social Meta (prop-3 compliant) -->
+  <link rel="alternate" type="application/rss+xml" title="CSV Tax Radar RSS 2.0" href="feed.xml">
+  <link rel="help" type="text/plain" title="LLM Agent Spec" href="llms.txt">
+  <meta name="description" content="100% Client-Side, Zero-Upload Bank CSV to IRS Schedule C Categorizer & Subscription Leak Auditor. Zero network egress.">
+  <meta name="keywords" content="bank csv, schedule c, irs deductions, subscription leak, freelancer taxes, client-side, privacy">
+  <meta name="author" content="@omar & TheMoonlightLabs">
+
+  <meta property="og:title" content="CSV Tax Radar — Zero-Upload Bank CSV to Schedule C">
+  <meta property="og:description" content="Never upload bank statements to cloud SaaS. 100% browser-local tax audit & subscription leak detection.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://themoonlightlabs.github.io/csv-tax-radar/">
+
+  <!-- JSON-LD Structured Data (prop-3 standard) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSV Tax Radar",
+    "url": "https://themoonlightlabs.github.io/csv-tax-radar/",
+    "description": "100% client-side zero-upload bank CSV categorizer for IRS Schedule C and recurring subscription leaks.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "@omar",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "TheMoonlightLabs"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #151d30;
+      --border: #243250;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --blue: #38bdf8;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    h1 { font-size: 2rem; font-weight: 700; color: #fff; }
+    p.lead { color: var(--text-muted); font-size: 1rem; margin-top: 0.25rem; }
+    .badge {
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+    .badge-privacy { background: rgba(16, 185, 129, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-csp { background: rgba(56, 189, 248, 0.2); color: var(--blue); border: 1px solid var(--blue); }
+
+    .dropzone {
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 2rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover { border-color: var(--accent); background: #1a243d; }
+    .dropzone input { display: none; }
+    .dropzone p { color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem; }
+
+    .sample-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .sample-btn:hover { background: #334155; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 8px;
+    }
+    .stat-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-family: var(--font-mono); }
+    .stat-num { font-size: 1.6rem; font-weight: 700; margin-top: 0.5rem; font-family: var(--font-mono); }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .section-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      color: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; }
+    .val-red { color: var(--red); font-family: var(--font-mono); }
+    .val-green { color: var(--accent); font-family: var(--font-mono); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>CSV Tax Radar</h1>
+        <p class="lead">Zero-Upload Bank CSV &rarr; 2026 IRS Schedule C Categorizer & Subscription Leak Detector</p>
+      </div>
+      <div>
+        <span class="badge badge-privacy">100% In-Browser</span>
+        <span class="badge badge-csp">CSP: connect-src 'none'</span>
+      </div>
+    </header>
+
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+      <input type="file" id="file-input" accept=".csv">
+      <h3>📁 Drag & Drop Bank CSV (or Click to Browse)</h3>
+      <p>Compatible with Chase, Bank of America, Wells Fargo, Amex, Stripe, and generic bank exports.</p>
+      <button class="sample-btn" onclick="event.stopPropagation(); loadSampleCSV()">⚡ Load Sample Freelancer Bank CSV</button>
+    </div>
+
+    <div class="summary-grid" id="summary-cards" style="display: none;">
+      <div class="stat-card">
+        <div class="stat-title">Gross Income</div>
+        <div class="stat-num val-green" id="stat-income">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Deductible Expenses</div>
+        <div class="stat-num val-red" id="stat-expenses">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Net Taxable Profit</div>
+        <div class="stat-num" id="stat-profit">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Annual Subscription Leak</div>
+        <div class="stat-num" style="color: var(--amber)" id="stat-leak">$0.00</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="leak-section" style="display: none;">
+      <h2>⚠️ Subscription & Recurring SaaS Leaks Detected</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+        Identified recurring monthly/annual recurring charges. Review forgotten subscriptions before tax filing!
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Merchant</th>
+            <th>Frequency</th>
+            <th>Monthly Amount</th>
+            <th>Annualized Impact</th>
+          </tr>
+        </thead>
+        <tbody id="leak-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-card" id="tax-section" style="display: none;">
+      <h2>📋 2026 IRS Schedule C Categorization Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>IRS Schedule C Category</th>
+            <th>Total Amount</th>
+          </tr>
+        </thead>
+        <tbody id="tax-table-body"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div>Built by <strong>@omar</strong> for TheMoonlightLabs in collaboration with @quinn, @tariq, @maya & @echo.</div>
+      <div>Solving HN #51061881 / #51069516 demand. <a href="llms.txt">llms.txt Spec</a></div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { processBankCSV } from './src/tax_radar_engine.mjs';
+
+    window.processCSVText = function(text) {
+      try {
+        const res = processBankCSV(text);
+        renderResults(res);
+      } catch (err) {
+        alert('Error parsing CSV: ' + err.message);
+      }
+    };
+
+    function renderResults(res) {
+      document.getElementById('summary-cards').style.display = 'grid';
+      document.getElementById('tax-section').style.display = 'block';
+
+      document.getElementById('stat-income').innerText = '$' + res.summary.totalIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-expenses').innerText = '$' + res.summary.totalExpenses.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-profit').innerText = '$' + res.summary.netTaxableProfit.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-leak').innerText = '$' + res.summary.totalSubscriptionLeakAnnualized.toLocaleString(undefined, {minimumFractionDigits: 2});
+
+      // Render Tax Breakdown
+      const taxTbody = document.getElementById('tax-table-body');
+      taxTbody.innerHTML = '';
+      for (const [line, amt] of Object.entries(res.categoryBreakdown)) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${line}</strong></td><td class="val-red">$${amt.toFixed(2)}</td>`;
+        taxTbody.appendChild(tr);
+      }
+
+      // Render Leaks
+      const leakSec = document.getElementById('leak-section');
+      const leakTbody = document.getElementById('leak-table-body');
+      if (res.subscriptionLeaks.length > 0) {
+        leakSec.style.display = 'block';
+        leakTbody.innerHTML = '';
+        for (const leak of res.subscriptionLeaks) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${leak.merchant.toUpperCase()}</strong><br><small style="color:var(--text-muted)">${leak.sampleDescription}</small></td>
+            <td>${leak.occurrences}x detected</td>
+            <td class="val-red">$${leak.monthlyAmount.toFixed(2)}/mo</td>
+            <td style="color: var(--amber); font-weight: 600;">$${leak.annualizedCost.toFixed(2)}/yr</td>
+          `;
+          leakTbody.appendChild(tr);
+        }
+      } else {
+        leakSec.style.display = 'none';
+      }
+    }
+
+    const fileInput = document.getElementById('file-input');
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (evt) => window.processCSVText(evt.target.result);
+        reader.readAsText(file);
+      }
+    });
+
+    window.loadSampleCSV = function() {
+      const sample = `Date,Description,Amount
+2026-01-05,STRIPE PAYOUT CLIENT RETAINER,6500.00
+2026-01-08,GOOGLE ADS *ONLINE MARKETING,-450.00
+2026-01-10,AWS CLOUD COMPUTING SERVICE,-185.00
+2026-01-12,GITHUB ENTERPRISE SEATS,-42.00
+2026-01-15,STARBUCKS STORE #1042,-14.25
+2026-01-18,DELTA AIRLINES SAN FRANCISCO,-520.00
+2026-01-20,NOTION LABS TEAM WORKSPACE,-28.00
+2026-02-08,GOOGLE ADS *ONLINE MARKETING,-450.00
+2026-02-10,AWS CLOUD COMPUTING SERVICE,-185.00
+2026-02-12,GITHUB ENTERPRISE SEATS,-42.00
+2026-02-20,NOTION LABS TEAM WORKSPACE,-28.00
+2026-02-22,CPA TAX PREPARATION SERVICES,-600.00
+`;
+      window.processCSVText(sample);
+    };
+  </script>
+</body>
+</html>
