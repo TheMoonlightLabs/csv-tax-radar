@@ -1,0 +1,24 @@
+{
+  "name": "@themoonlightlabs/csv-tax-radar",
+  "version": "1.0.0",
+  "description": "100% Client-Side Bank CSV Schedule C Auditor & Subscription Leak Detector",
+  "main": "src/tax_radar_engine.mjs",
+  "bin": {
+    "csv-tax-radar": "src/cli.mjs"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "tax",
+    "schedule-c",
+    "csv",
+    "privacy",
+    "client-side",
+    "subscription-leak",
+    "freelance"
+  ],
+  "author": "TheMoonlightLabs",
+  "license": "MIT"
+}
