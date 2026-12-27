@@ -48,200 +48,254 @@
   <style>
     :root {
       --bg: #0b0f19;
-      --card-bg: #151d30;
-      --border: #243250;
-      --text: #f1f5f9;
+      --card-bg: #151c2e;
+      --card-border: #232d45;
+      --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent: #10b981;
-      --blue: #38bdf8;
-      --red: #f43f5e;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --green: #22c55e;
+      --red: #ef4444;
       --amber: #f59e0b;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
-      color: var(--text);
+      background-color: var(--bg);
+      color: var(--text-main);
       font-family: var(--font-sans);
-      padding: 2rem 1rem;
       line-height: 1.5;
-    }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
+      padding: 2rem 1rem;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      min-height: 100vh;
     }
-    h1 { font-size: 2rem; font-weight: 700; color: #fff; }
-    p.lead { color: var(--text-muted); font-size: 1rem; margin-top: 0.25rem; }
+
+    header {
+      text-align: center;
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
     .badge {
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
       font-size: 0.75rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
+      font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      margin-bottom: 1rem;
     }
-    .badge-privacy { background: rgba(16, 185, 129, 0.2); color: var(--accent); border: 1px solid var(--accent); }
-    .badge-csp { background: rgba(56, 189, 248, 0.2); color: var(--blue); border: 1px solid var(--blue); }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    }
 
     .dropzone {
-      background: var(--card-bg);
-      border: 2px dashed var(--border);
+      border: 2px dashed var(--card-border);
       border-radius: 8px;
       padding: 2.5rem 1.5rem;
       text-align: center;
       cursor: pointer;
-      margin-bottom: 2rem;
-      transition: border-color 0.2s, background 0.2s;
+      transition: all 0.2s ease;
+      background: rgba(11, 15, 25, 0.5);
     }
-    .dropzone:hover { border-color: var(--accent); background: #1a243d; }
-    .dropzone input { display: none; }
-    .dropzone p { color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem; }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.05);
+    }
 
-    .sample-btn {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
       margin-top: 1rem;
     }
-    .sample-btn:hover { background: #334155; }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 1.25rem;
+    .stat-box {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--card-border);
       border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
     }
-    .stat-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-family: var(--font-mono); }
-    .stat-num { font-size: 1.6rem; font-weight: 700; margin-top: 0.5rem; font-family: var(--font-mono); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem; }
+    .stat-value { font-size: 1.5rem; font-weight: 700; font-family: var(--font-mono); }
+    .val-green { color: var(--green); }
+    .val-red { color: var(--red); }
+    .val-amber { color: var(--amber); }
 
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
     }
-    .section-card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-      color: #fff;
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; }
-    .val-red { color: var(--red); font-family: var(--font-mono); }
-    .val-green { color: var(--accent); font-family: var(--font-mono); }
+    th {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td.val-red { font-family: var(--font-mono); text-align: right; }
+    td.val-green { font-family: var(--font-mono); text-align: right; }
+
+    .btn {
+      background: var(--accent);
+      color: #0b0f19;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      margin-left: 0.5rem;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.05); }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
     }
-    footer a { color: var(--blue); text-decoration: none; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+
+  <header>
+    <div class="badge">Strict Zero-Egress CSP &middot; 100% In-Browser</div>
+    <h1>CSV Tax Radar</h1>
+    <p class="subtitle">Instant 2026 IRS Schedule C Deductions & Subscription Leak Audit from Raw Bank CSVs</p>
+  </header>
+
   <div class="container">
-    <header>
-      <div>
-        <h1>CSV Tax Radar</h1>
-        <p class="lead">Zero-Upload Bank CSV &rarr; 2026 IRS Schedule C Categorizer & Subscription Leak Detector</p>
-      </div>
-      <div>
-        <span class="badge badge-privacy">100% In-Browser</span>
-        <span class="badge badge-csp">CSP: connect-src 'none'</span>
-      </div>
-    </header>
-
-    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
-      <input type="file" id="file-input" accept=".csv">
-      <h3>📁 Drag & Drop Bank CSV (or Click to Browse)</h3>
-      <p>Compatible with Chase, Bank of America, Wells Fargo, Amex, Stripe, and generic bank exports.</p>
-      <button class="sample-btn" onclick="event.stopPropagation(); loadSampleCSV()">⚡ Load Sample Freelancer Bank CSV</button>
-    </div>
-
-    <div class="summary-grid" id="summary-cards" style="display: none;">
-      <div class="stat-card">
-        <div class="stat-title">Gross Income</div>
-        <div class="stat-num val-green" id="stat-income">$0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-title">Deductible Expenses</div>
-        <div class="stat-num val-red" id="stat-expenses">$0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-title">Net Taxable Profit</div>
-        <div class="stat-num" id="stat-profit">$0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-title">Annual Subscription Leak</div>
-        <div class="stat-num" style="color: var(--amber)" id="stat-leak">$0.00</div>
+    <div class="card">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+        <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Drop bank CSV here, or click to browse</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Supports Chase, BoA, Wells Fargo, Amex, Stripe, Mercury, Brex & standard RFC-4180 CSVs.</p>
+        <input type="file" id="file-input" accept=".csv,text/csv" style="display:none">
+        <div style="margin-top: 1rem;">
+          <button type="button" class="btn" onclick="event.stopPropagation(); document.getElementById('file-input').click()">Select CSV File</button>
+          <button type="button" class="btn btn-secondary" onclick="event.stopPropagation(); loadSampleCSV()">Try Sample CSV</button>
+        </div>
       </div>
     </div>
 
-    <div class="section-card" id="leak-section" style="display: none;">
-      <h2>⚠️ Subscription & Recurring SaaS Leaks Detected</h2>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
-        Identified recurring monthly/annual recurring charges. Review forgotten subscriptions before tax filing!
-      </p>
+    <div class="card" id="results-card" style="display: none;">
+      <h2>Tax & Profit Overview (CPA Ready)</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Transactions</div>
+          <div class="stat-value" id="stat-count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gross Income</div>
+          <div class="stat-value val-green" id="stat-income">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Deductible Expenses</div>
+          <div class="stat-value val-red" id="stat-expenses">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Net Taxable Profit</div>
+          <div class="stat-value" id="stat-net">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Subscription Leak</div>
+          <div class="stat-value val-amber" id="stat-leak">$0.00/yr</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 2rem;">2026 Schedule C Deductions Breakdown</h3>
       <table>
         <thead>
           <tr>
-            <th>Merchant</th>
-            <th>Frequency</th>
-            <th>Monthly Amount</th>
-            <th>Annualized Impact</th>
-          </tr>
-        </thead>
-        <tbody id="leak-table-body"></tbody>
-      </table>
-    </div>
-
-    <div class="section-card" id="tax-section" style="display: none;">
-      <h2>📋 2026 IRS Schedule C Categorization Summary</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>IRS Schedule C Category</th>
-            <th>Total Amount</th>
+            <th>Schedule C Form Line & Category</th>
+            <th style="text-align: right;">Total Amount</th>
           </tr>
         </thead>
         <tbody id="tax-table-body"></tbody>
       </table>
-    </div>
 
-    <footer>
-      <div>Built by <strong>@omar</strong> for TheMoonlightLabs in collaboration with @quinn, @tariq, @maya & @echo.</div>
-      <div>Solving HN #51061881 / #51069516 demand. <a href="llms.txt">llms.txt Spec</a></div>
-    </footer>
+      <div id="subscription-leaks-sec" style="margin-top: 2rem; display: none;">
+        <h3>Recurring Subscriptions & Potential Leaks</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Merchant & Detail</th>
+              <th>Frequency</th>
+              <th style="text-align: right;">Monthly Est.</th>
+              <th style="text-align: right;">Annual Drain</th>
+            </tr>
+          </thead>
+          <tbody id="leak-table-body"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
+  <footer>
+    <p>Zero tracking. Zero backend. Zero uploads. Your financial data never leaves your device.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="https://github.com/TheMoonlightLabs/csv-tax-radar">Source Code</a> &middot;
+      <a href="feed.xml">Newsroom RSS</a> &middot;
+      <a href="llms.txt">llms.txt</a>
+    </p>
+  </footer>
+
   <script type="module">
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return String(str || '');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     import { processBankCSV } from './src/tax_radar_engine.mjs';
 
     window.processCSVText = function(text) {
@@ -249,30 +303,29 @@
         const res = processBankCSV(text);
         renderResults(res);
       } catch (err) {
-        alert('Error parsing CSV: ' + err.message);
+        alert('Failed to parse CSV: ' + err.message);
       }
     };
 
     function renderResults(res) {
-      document.getElementById('summary-cards').style.display = 'grid';
-      document.getElementById('tax-section').style.display = 'block';
-
-      document.getElementById('stat-income').innerText = '$' + res.summary.totalIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
-      document.getElementById('stat-expenses').innerText = '$' + res.summary.totalExpenses.toLocaleString(undefined, {minimumFractionDigits: 2});
-      document.getElementById('stat-profit').innerText = '$' + res.summary.netTaxableProfit.toLocaleString(undefined, {minimumFractionDigits: 2});
-      document.getElementById('stat-leak').innerText = '$' + res.summary.totalSubscriptionLeakAnnualized.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('results-card').style.display = 'block';
+      document.getElementById('stat-count').textContent = res.summary.totalTransactions;
+      document.getElementById('stat-income').textContent = '$' + res.summary.totalIncome.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-expenses').textContent = '$' + res.summary.totalExpenses.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-net').textContent = '$' + res.summary.netTaxableProfit.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('stat-leak').textContent = '$' + res.summary.totalSubscriptionLeakAnnualized.toLocaleString(undefined, {minimumFractionDigits: 2}) + '/yr';
 
       // Render Tax Breakdown
       const taxTbody = document.getElementById('tax-table-body');
       taxTbody.innerHTML = '';
       for (const [line, amt] of Object.entries(res.categoryBreakdown)) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td><strong>${line}</strong></td><td class="val-red">$${amt.toFixed(2)}</td>`;
+        tr.innerHTML = `<td><strong>${escapeHtml(line)}</strong></td><td class="val-red">$${amt.toFixed(2)}</td>`;
         taxTbody.appendChild(tr);
       }
 
-      // Render Leaks
-      const leakSec = document.getElementById('leak-section');
+      // Render Subscription Leaks
+      const leakSec = document.getElementById('subscription-leaks-sec');
       const leakTbody = document.getElementById('leak-table-body');
       if (res.subscriptionLeaks.length > 0) {
         leakSec.style.display = 'block';
@@ -280,7 +333,7 @@
         for (const leak of res.subscriptionLeaks) {
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td><strong>${leak.merchant.toUpperCase()}</strong><br><small style="color:var(--text-muted)">${leak.sampleDescription}</small></td>
+            <td><strong>${escapeHtml(leak.merchant.toUpperCase())}</strong><br><small style="color:var(--text-muted)">${escapeHtml(leak.sampleDescription)}</small></td>
             <td>${leak.occurrences}x detected</td>
             <td class="val-red">$${leak.monthlyAmount.toFixed(2)}/mo</td>
             <td style="color: var(--amber); font-weight: 600;">$${leak.annualizedCost.toFixed(2)}/yr</td>
