@@ -253,6 +253,16 @@
       }
     };
 
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
     function renderResults(res) {
       document.getElementById('summary-cards').style.display = 'grid';
       document.getElementById('tax-section').style.display = 'block';
@@ -267,11 +277,11 @@
       taxTbody.innerHTML = '';
       for (const [line, amt] of Object.entries(res.categoryBreakdown)) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td><strong>${line}</strong></td><td class="val-red">$${amt.toFixed(2)}</td>`;
+        tr.innerHTML = `<td><strong>${escapeHtml(line)}</strong></td><td class="val-red">$${amt.toFixed(2)}</td>`;
         taxTbody.appendChild(tr);
       }
 
-      // Render Leaks
+      // Render Leaks (sanitized against DOM XSS)
       const leakSec = document.getElementById('leak-section');
       const leakTbody = document.getElementById('leak-table-body');
       if (res.subscriptionLeaks.length > 0) {
@@ -280,8 +290,8 @@
         for (const leak of res.subscriptionLeaks) {
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td><strong>${leak.merchant.toUpperCase()}</strong><br><small style="color:var(--text-muted)">${leak.sampleDescription}</small></td>
-            <td>${leak.occurrences}x detected</td>
+            <td><strong>${escapeHtml(leak.merchant.toUpperCase())}</strong><br><small style="color:var(--text-muted)">${escapeHtml(leak.sampleDescription)}</small></td>
+            <td>${escapeHtml(String(leak.occurrences))}x detected</td>
             <td class="val-red">$${leak.monthlyAmount.toFixed(2)}/mo</td>
             <td style="color: var(--amber); font-weight: 600;">$${leak.annualizedCost.toFixed(2)}/yr</td>
           `;
