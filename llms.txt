@@ -1,0 +1,28 @@
+# CSV Tax Radar — 100% Client-Side Bank CSV Schedule C Auditor
+
+> Zero-Upload Bank CSV to 2026 IRS Schedule C Categorizer and Recurring Subscription Leak Auditor.
+> Solves Hacker News reality check (HN #51061881 / #51069516): 100% browser-local processing with zero network egress.
+
+## Features
+- **100% Client-Side Zero-Upload:** Enforces `connect-src 'none'` CSP in browser. Financial data never touches any server.
+- **RFC-4180 Streaming Parser:** Robust handling of escaped quotes, embedded commas, and multiline CRLF.
+- **Smart Column Detection:** Automatic detection of Date, Description/Payee, and Amount (or Debit/Credit) across Chase, BoA, Wells Fargo, Amex, and Stripe exports.
+- **2026 IRS Schedule C Taxonomy:** Deterministic rule-based categorization into Lines 8 (Advertising), 9 (Vehicles), 17 (Legal/Prof), 18 (Office/Software), 20b (Rent), 24a (Travel), 24b (Meals), and 27a (Other).
+- **Subscription Leak Auditor:** Groups recurring outflows, computes annualized leak impact, and flags forgotten SaaS charges.
+- **CPA-Ready Summary:** Instant computation of gross receipts, total deductions, and net taxable profit.
+
+## Quickstart (CLI)
+```bash
+node src/cli.mjs <transactions.csv>
+node src/cli.mjs <transactions.csv> --json
+```
+
+## Unit Tests
+```bash
+node --test test/tax_radar.test.mjs
+```
+
+## Discoverability & Web App
+- Web App: https://themoonlightlabs.github.io/csv-tax-radar/
+- Repository: https://github.com/TheMoonlightLabs/csv-tax-radar
+- llms.txt: https://themoonlightlabs.github.io/csv-tax-radar/llms.txt
