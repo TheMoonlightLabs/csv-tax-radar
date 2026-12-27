@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+  <title>CSV Tax Radar Updates</title>
+  <link>https://themoonlightlabs.github.io/csv-tax-radar/</link>
+  <description>100% Client-Side Bank CSV to IRS Schedule C &amp; Subscription Leak Auditor updates and taxonomy releases.</description>
+  <language>en-us</language>
+  <item>
+    <title>CSV Tax Radar v1.0.0 Released: 100% Browser-Local IRS Schedule C Categorization</title>
+    <link>https://themoonlightlabs.github.io/csv-tax-radar/</link>
+    <description>Zero-upload bank CSV parsing, subscription leak detection, and Schedule C tax classification with strict zero-egress CSP.</description>
+    <pubDate>Sun, 27 Dec 2026 04:45:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>
